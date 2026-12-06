@@ -1,0 +1,74 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0e14; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+#app { position: fixed; inset: 0; }
+#app canvas { display: block; touch-action: none; }
+
+/* HUD */
+#hud { position: fixed; top: 0; left: 0; padding: 12px 14px; pointer-events: none; z-index: 5; max-width: 60vw; }
+#mission {
+  color: #fff; font-size: 15px; font-weight: 600; line-height: 1.4;
+  background: rgba(10,14,22,0.66); border-radius: 10px; padding: 9px 12px;
+  border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(4px);
+}
+#speed {
+  margin-top: 8px; color: #ffe08a; font-size: 18px; font-weight: 700; display: none;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+#hint {
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,0.6); font-size: 12px; background: rgba(10,14,22,0.5);
+  padding: 5px 12px; border-radius: 20px; pointer-events: none; z-index: 5;
+}
+
+/* 调试角标 */
+#debug {
+  position: fixed; bottom: 12px; right: 12px; z-index: 6; pointer-events: none;
+  color: #7fdc8a; font-size: 12px; font-family: ui-monospace, monospace;
+  background: rgba(0,0,0,0.55); padding: 3px 8px; border-radius: 6px;
+}
+
+/* 错误提示框 */
+#errbox {
+  display: none; position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+  max-width: 90vw; z-index: 999; color: #ffd7d7; background: rgba(150,20,20,0.92);
+  border: 1px solid #ff6b6b; border-radius: 8px; padding: 10px 14px;
+  font-size: 13px; line-height: 1.5; word-break: break-all; white-space: pre-wrap;
+}
+
+/* 小地图 */
+#minimap { position: fixed; top: 12px; right: 12px; width: 150px; height: 150px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); z-index: 5; pointer-events: none; }
+
+/* 触控控件：仅触屏显示 */
+#touch { display: none; position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+@media (pointer: coarse) {
+  #touch { display: block; }
+  #hint { display: none; }
+}
+
+#touch .ctrl { pointer-events: auto; }
+
+/* 摇杆 */
+#joy {
+  position: absolute; left: 26px; bottom: 26px; width: 124px; height: 124px;
+  border-radius: 50%; background: rgba(255,255,255,0.10); border: 2px solid rgba(255,255,255,0.22);
+  touch-action: none;
+}
+#joyKnob {
+  position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px;
+  border-radius: 50%; background: rgba(255,255,255,0.5); border: 2px solid rgba(255,255,255,0.7);
+}
+
+/* 按钮 */
+#touch button {
+  position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25);
+  color: #fff; font-size: 15px; font-weight: 600; background: rgba(20,26,38,0.55);
+  backdrop-filter: blur(3px); -webkit-user-select: none; user-select: none; touch-action: none;
+}
+#btn-enter { right: 26px; bottom: 26px; width: 62px; height: 62px; font-size: 14px; }
+#btn-run { right: 26px; bottom: 102px; width: 58px; height: 58px; font-size: 15px; }
+#btn-gas { right: 108px; bottom: 26px; width: 76px; height: 76px; background: rgba(46,150,80,0.45); }
+#btn-brake { right: 206px; bottom: 26px; width: 66px; height: 66px; background: rgba(190,60,52,0.45); }
+
+/* 模式切换显示 */
+body[data-mode="walk"] #btn-gas, body[data-mode="walk"] #btn-brake { display: none; }
+body[data-mode="drive"] #btn-run { display: none; }
