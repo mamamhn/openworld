@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>都市驰骋 · 开放世界</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-mode="walk">
+  <div id="app"></div>
+
+  <div id="hud">
+    <div id="mission"></div>
+    <div id="speed"></div>
+  </div>
+
+  <div id="debug"></div>
+
+  <canvas id="minimap" width="150" height="150"></canvas>
+
+  <div id="touch">
+    <div id="joy" class="ctrl"><div id="joyKnob"></div></div>
+    <button id="btn-run" class="ctrl">跑</button>
+    <button id="btn-enter" class="ctrl">上车</button>
+    <button id="btn-gas" class="ctrl">油门</button>
+    <button id="btn-brake" class="ctrl">刹车</button>
+  </div>
+
+  <div id="hint">WASD/方向键 移动 · E 上车 · Shift 跑 · 拖动视野</div>
+
+  <div id="errbox"></div>
+  <script>
+    (function () {
+      var errors = [];
+      function render() {
+        var el = document.getElementById('errbox');
+        if (!errors.length) { el.style.display = 'none'; return; }
+        el.textContent = errors.slice(-6).join('\n');
+        el.style.display = 'block';
+      }
+      function show(msg) { errors.push(msg); render(); }
+      window.__showErr = show;
+      window.addEventListener('error', function (e) {
+        var where = e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '';
+        show('⚠ ' + (e.message || e.error || '未知') + where);
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var m = e.reason && e.reason.message ? e.reason.message : String(e.reason);
+        show('⚠ ' + m);
+      });
+      // 捕获 three.js 着色器编译错误（走 console.error，不会抛异常，所以上面 listener 收不到）
+      var origError = console.error.bind(console);
+      console.error = function () {
+        origError.apply(null, arguments);
+        try {
+          var msg = Array.prototype.slice.call(arguments).map(function (a) {
+            try { return typeof a === 'string' ? a : JSON.stringify(a); } catch (e) { return String(a); }
+          }).join(' ');
+          show('⚠ ' + msg.slice(0, 400));
+        } catch (e) {}
+      };
+    })();
+  </script>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
